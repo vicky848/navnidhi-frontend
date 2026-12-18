@@ -1,0 +1,274 @@
+
+.team-page {
+  --team-red: #842e34;
+  --team-dark: #351e20;
+  --team-gold: #c4a06b;
+  --team-cream: #faf7f2;
+  --team-text: #625956;
+  font-family: "DM Sans", sans-serif;
+  color: var(--team-dark);
+}
+
+.team-container {
+  width: min(1160px, calc(100% - 48px));
+  margin: auto;
+}
+
+/* HERO */
+
+.team-hero {
+  padding: 110px 0 100px;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 20%, #a65e53, transparent 30%),
+    linear-gradient(120deg, #2f1c1f, #792c33);
+}
+
+.team-eyebrow,
+.team-label {
+  color: var(--team-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.team-hero h1 {
+  max-width: 800px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.12;
+  margin: 22px 0;
+}
+
+.team-hero p {
+  max-width: 650px;
+  color: #f0dfda;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+/* INTRO */
+
+.team-intro {
+  padding: 85px 0;
+  background: var(--team-cream);
+}
+
+.team-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.team-intro h2,
+.team-section-heading h2,
+.team-cta h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(30px, 4vw, 43px);
+  line-height: 1.2;
+  margin: 17px 0;
+}
+
+.team-intro-grid > p {
+  color: var(--team-text);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+/* TEAM GRID */
+
+.team-members-section {
+  padding: 95px 0 110px;
+  background: #fff;
+}
+
+.team-section-heading {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 55px;
+}
+
+.team-section-heading p {
+  color: var(--team-text);
+  line-height: 1.8;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.team-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid #eee6df;
+  border-radius: 12px;
+  transition: .35s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 45px rgba(53,30,32,.11);
+}
+
+.team-image {
+  position: relative;
+  height: 310px;
+  overflow: hidden;
+  background: #f0e9e1;
+}
+
+.team-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .6s ease;
+}
+
+.team-card:hover .team-image img {
+  transform: scale(1.06);
+}
+
+.team-image-label {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background: rgba(53,30,32,.85);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.team-card-content {
+  padding: 25px;
+}
+
+.team-role {
+  color: var(--team-red);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.team-card-content h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.team-card-content p {
+  color: var(--team-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.team-experience {
+  padding-top: 15px;
+  margin-top: 17px;
+  border-top: 1px solid #eee7e0;
+}
+
+.team-experience span {
+  color: #8c7557;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* CTA */
+
+.team-cta {
+  padding: 75px 0;
+  background: var(--team-dark);
+  color: white;
+  text-align: center;
+}
+
+.team-cta span {
+  color: var(--team-gold);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.team-cta h2 {
+  max-width: 780px;
+  margin: 20px auto;
+}
+
+.team-cta p {
+  max-width: 650px;
+  margin: auto;
+  color: #e2d4d0;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .team-intro-grid {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .team-container {
+    width: calc(100% - 32px);
+  }
+
+  .team-hero {
+    padding: 75px 0;
+  }
+
+  .team-hero p {
+    font-size: 15px;
+  }
+
+  .team-intro,
+  .team-members-section {
+    padding: 65px 0;
+  }
+
+  .team-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .team-section-heading {
+    margin-bottom: 35px;
+  }
+
+  .team-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .team-image {
+    height: 340px;
+  }
+
+  .team-cta {
+    padding: 60px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .team-image {
+    height: 270px;
+  }
+
+  .team-card-content {
+    padding: 20px;
+  }
+}

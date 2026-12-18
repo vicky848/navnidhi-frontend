@@ -1,0 +1,260 @@
+
+.slg-page {
+  --slg-red: #842e34;
+  --slg-gold: #c5a16d;
+  --slg-dark: #321e20;
+  background: #faf8f5;
+  color: var(--slg-dark);
+  font-family: "DM Sans", sans-serif;
+}
+
+.slg-container {
+  width: min(1200px, calc(100% - 48px));
+  margin: auto;
+}
+
+.slg-hero {
+  padding: 100px 0 85px;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 15%, #a45d52 0, transparent 30%),
+    linear-gradient(120deg, #2d1b1e, #762a31);
+}
+
+.slg-eyebrow {
+  color: #dfc18e;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.slg-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 68px);
+  margin: 18px 0;
+}
+
+.slg-line {
+  width: 75px;
+  height: 3px;
+  background: var(--slg-gold);
+}
+
+.slg-gallery-section {
+  padding: 65px 0 100px;
+}
+
+.slg-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 42px;
+}
+
+.slg-category {
+  padding: 12px 20px;
+  border: 1px solid #e8ded3;
+  border-radius: 50px;
+  color: #514441;
+  background: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .3s ease;
+}
+
+.slg-category:hover,
+.slg-category.active {
+  background: var(--slg-red);
+  color: white;
+  border-color: var(--slg-red);
+}
+
+.slg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 260px;
+  grid-auto-flow: dense;
+  gap: 18px;
+}
+
+.slg-item {
+  position: relative;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #eee5dc;
+  cursor: pointer;
+  text-align: left;
+}
+
+.slg-item-0,
+.slg-item-5 {
+  grid-row: span 2;
+}
+
+.slg-item-3 {
+  grid-column: span 2;
+}
+
+.slg-item img,
+.slg-item video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.slg-item:hover img,
+.slg-item:hover video {
+  transform: scale(1.07);
+}
+
+.slg-item-overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 35px 18px 18px;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+  opacity: 0;
+  transition: .3s ease;
+}
+
+.slg-item:hover .slg-item-overlay {
+  opacity: 1;
+}
+
+.slg-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 65px;
+  background: rgba(0,0,0,.12);
+}
+
+.slg-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 35px;
+  background: rgba(15,12,12,.94);
+}
+
+.slg-preview {
+  width: min(100%, 1050px);
+  height: min(80vh, 750px);
+  display: grid;
+  place-items: center;
+}
+
+.slg-preview img,
+.slg-preview video {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.slg-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  width: 45px;
+  height: 45px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.slg-empty {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .slg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+  }
+
+  .slg-item-3 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 550px) {
+  .slg-container {
+    width: calc(100% - 30px);
+  }
+
+  .slg-hero {
+    padding: 75px 0 65px;
+  }
+
+  .slg-gallery-section {
+    padding: 40px 0 65px;
+  }
+
+  .slg-categories {
+    gap: 9px;
+    margin-bottom: 28px;
+  }
+
+  .slg-category {
+    padding: 10px 14px;
+    font-size: 12px;
+  }
+
+  .slg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 165px;
+    gap: 10px;
+  }
+
+  .slg-item-0,
+  .slg-item-5 {
+    grid-row: span 1;
+  }
+
+  .slg-lightbox {
+    padding: 15px;
+  }
+
+  .slg-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slg-item img,
+  .slg-item video,
+  .slg-item-overlay,
+  .slg-category {
+    transition: none;
+  }
+}
+.gallery-card img,
+.gallery-card video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.gallery-card video {
+  pointer-events: none;
+}

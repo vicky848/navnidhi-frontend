@@ -1,0 +1,351 @@
+.ap-overlay {
+  --ap-red: #b3261e;
+  --ap-red-deep: #8f1d17;
+  --ap-gold: #ffc83d;
+  --ap-cream: #fff7ec;
+  --ap-ink: #2b1412;
+  --ap-muted: #6b5a57;
+
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(30, 8, 6, 0.65);
+  backdrop-filter: blur(4px);
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  animation: ap-fade 0.3s ease both;
+}
+.ap-overlay.is-closing {
+  animation: ap-fade-out 0.28s ease both;
+}
+.ap-overlay.is-closing .ap-dialog {
+  animation: ap-pop-out 0.28s ease both;
+}
+
+/* ---------- Dialog (large, two columns) ---------- */
+.ap-dialog {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  width: min(920px, 100%);
+  max-height: calc(100vh - 2.5rem);
+  max-height: calc(100dvh - 2.5rem);
+  overflow: hidden;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  outline: none;
+  animation: ap-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ---------- Left: photo ---------- */
+.ap-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 480px;
+  padding: 2.4rem 2.2rem;
+  color: #fff;
+  background-image: linear-gradient(
+      180deg,
+      rgba(43, 10, 8, 0.35) 0%,
+      rgba(43, 10, 8, 0.92) 100%
+    ),
+    var(--ap-bg);
+  background-size: cover;
+  background-position: center;
+}
+.ap-logo {
+  position: absolute;
+  top: 1.6rem;
+  left: 2.2rem;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 50%;
+  padding: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.ap-hero h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.02;
+  color: var(--ap-gold);
+}
+.ap-school {
+  margin: 0.7rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+.ap-tag {
+  margin: 0.5rem 0 0;
+  max-width: 34ch;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ap-cream);
+}
+
+/* ---------- Right: body ---------- */
+.ap-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.4rem 2.2rem 2.2rem;
+  overflow-y: auto;
+}
+.ap-list {
+  display: grid;
+  gap: 1.05rem;
+  list-style: none;
+  margin: 0 0 1.8rem;
+  padding: 0;
+}
+.ap-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.ap-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #fdecea;
+  color: var(--ap-red);
+  font-size: 1.5rem;
+}
+.ap-list strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--ap-ink);
+}
+.ap-list small {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ap-muted);
+}
+
+/* ---------- Buttons ---------- */
+.ap-actions {
+  display: grid;
+  gap: 0.65rem;
+}
+.ap-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+.ap-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-weight: 800;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease,
+    color 0.15s ease;
+}
+.ap-btn:hover {
+  transform: translateY(-2px);
+}
+.ap-btn svg {
+  font-size: 1.25rem;
+}
+.ap-btn-red {
+  padding-block: 1rem;
+  font-size: 1.08rem;
+  background: var(--ap-red);
+  color: #fff;
+}
+.ap-btn-red:hover {
+  background: var(--ap-red-deep);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(143, 29, 23, 0.38);
+}
+.ap-btn-line {
+  border-color: var(--ap-red);
+  color: var(--ap-red);
+  background: #fff;
+}
+.ap-btn-line:hover {
+  background: var(--ap-red);
+  color: #fff;
+}
+.ap-btn-wa {
+  background: #25d366;
+  color: #0b2e17;
+}
+.ap-btn-wa:hover {
+  background: #1fbd5a;
+  color: #0b2e17;
+  box-shadow: 0 10px 22px rgba(37, 211, 102, 0.38);
+}
+.ap-phone {
+  margin: 1.1rem 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ap-muted);
+}
+
+/* ---------- Close ---------- */
+.ap-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(43, 20, 18, 0.08);
+  color: var(--ap-ink);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.ap-close:hover {
+  background: rgba(43, 20, 18, 0.18);
+  transform: rotate(90deg);
+}
+
+/* ---------- Auto-close progress ---------- */
+.ap-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background: rgba(43, 20, 18, 0.1);
+}
+.ap-progress span {
+  display: block;
+  height: 100%;
+  background: var(--ap-gold);
+  transform-origin: left center;
+  animation-name: ap-shrink;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+/* Hover ya keyboard focus par timer ruk jata hai */
+.ap-dialog:hover .ap-progress span,
+.ap-dialog:has(:focus-visible) .ap-progress span {
+  animation-play-state: paused;
+}
+
+/* Keyboard focus */
+.ap-btn:focus-visible,
+.ap-close:focus-visible {
+  outline: 3px solid var(--ap-gold);
+  outline-offset: 2px;
+}
+.ap-btn-line:focus-visible,
+.ap-close:focus-visible {
+  outline-color: var(--ap-red);
+}
+
+/* ---------- Animations ---------- */
+@keyframes ap-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ap-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes ap-pop {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ap-pop-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+@keyframes ap-shrink {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+/* ---------- Tablet / Mobile ---------- */
+@media (max-width: 760px) {
+  .ap-overlay {
+    padding: 0.75rem;
+  }
+  .ap-dialog {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    overflow-y: auto;
+  }
+  .ap-hero {
+    min-height: 240px;
+    padding: 1.4rem 1.4rem 1.5rem;
+  }
+  .ap-logo {
+    top: 1rem;
+    left: 1.4rem;
+    width: 56px;
+    height: 56px;
+  }
+  .ap-hero h2 {
+    font-size: 2.2rem;
+  }
+  .ap-school {
+    font-size: 1.1rem;
+  }
+  .ap-tag {
+    display: none;
+  }
+  .ap-body {
+    padding: 1.4rem 1.4rem 1.8rem;
+    overflow: visible;
+  }
+  .ap-list {
+    gap: 0.85rem;
+    margin-bottom: 1.4rem;
+  }
+  .ap-close {
+    background: rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Reduced motion: slide/zoom band, par auto-close timer chalta rahe */
+@media (prefers-reduced-motion: reduce) {
+  .ap-overlay,
+  .ap-dialog,
+  .ap-overlay.is-closing,
+  .ap-overlay.is-closing .ap-dialog {
+    animation: none;
+  }
+  .ap-btn,
+  .ap-close {
+    transition: none;
+  }
+}
