@@ -1,151 +1,343 @@
-/* TOGGLE BUTTON */
-.toggle-btn {
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap");
+
+.dc-tab,
+.dc-overlay,
+.dc-drawer {
+  --dc-teal: #0f766e;
+  --dc-teal-deep: #0b4f4a;
+  --dc-mint: #e3f3ef;
+  --dc-mint-soft: #f4faf8;
+  --dc-gold: #ffc83d;
+  --dc-ink: #12312e;
+  --dc-muted: #577672;
+  --dc-top: 50%; /* tab upar-neeche kahan dikhe, yahin se badlo */
+
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ================= SIDE TAB ================= */
+.dc-tab {
   position: fixed;
-  top: 170px;
-  left: 15px;
-  background: linear-gradient(45deg, #ff4d4d, #ff0000);
-  color: white;
-  border: none;
-  padding: 12px 12px;
-  border-radius: 12px;
+  top: var(--dc-top);
+  left: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 52px;
+  padding: 0 12px 0 10px;
+  border: 0;
+  border-radius: 0 16px 16px 0;
+  background: linear-gradient(135deg, var(--dc-teal-deep), var(--dc-teal));
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  font-size: 0.95rem;
   cursor: pointer;
-  z-index: 1001;
-  font-weight: bold;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
-  transition: 0.3s;
+  box-shadow: 0 6px 18px rgba(11, 79, 74, 0.4);
+  transform: translateY(-50%);
+  transition: transform 0.35s ease, opacity 0.3s ease, padding 0.3s ease,
+    box-shadow 0.2s ease;
+}
+.dc-tab svg {
+  flex: none;
+  font-size: 1.6rem;
+}
+.dc-tab-label {
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  transition: max-width 0.35s ease, opacity 0.25s ease, margin 0.35s ease;
+}
+.dc-tab.is-expanded .dc-tab-label {
+  max-width: 130px;
+  margin-left: 0.55rem;
+  opacity: 1;
+}
+.dc-tab:hover {
+  box-shadow: 0 8px 22px rgba(11, 79, 74, 0.55);
+}
+.dc-tab.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-100%, -50%);
+}
+.dc-tab:focus-visible {
+  outline: 3px solid var(--dc-gold);
+  outline-offset: 2px;
 }
 
-.toggle-btn:hover {
-  transform: scale(1.05);
-}
-
-/* OVERLAY */
-.overlay {
+/* ================= OVERLAY ================= */
+.dc-overlay {
   position: fixed;
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.5);
+  inset: 0;
+  z-index: 1590;
+  background: rgba(8, 36, 33, 0.55);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s 0.35s;
+}
+.dc-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* ================= DRAWER ================= */
+.dc-drawer {
+  position: fixed;
   top: 0;
   left: 0;
-  z-index: 999;
-  backdrop-filter: blur(3px);
+  bottom: 0;
+  z-index: 1600;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, 88vw);
+  background: #fff;
+  border-radius: 0 26px 26px 0;
+  box-shadow: 6px 0 30px rgba(8, 36, 33, 0.3);
+  transform: translateX(-105%);
+  visibility: hidden;
+  outline: none;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.45s;
+}
+.dc-drawer.open {
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
-/* SIDEBAR */
-.sidebar {
-  position: fixed;
-  top: 0;
-  left: -350px;
-  width: 320px;
-  height: 100%;
-  background: #ffffff;
-  padding: 25px;
-  transition: all 0.4s ease;
-  z-index: 1000;
-  border-top-right-radius: 25px;
-  border-bottom-right-radius: 25px;
-  box-shadow: 4px 0 20px rgba(0,0,0,0.2);
+/* ---------- Header ---------- */
+.dc-head {
+  position: relative;
+  padding: 2.2rem 1.6rem 1.7rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--dc-teal-deep), var(--dc-teal));
+  overflow: hidden;
+}
+.dc-head::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  bottom: -60px;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.dc-head-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 0.9rem;
+  border-radius: 16px;
+  background: var(--dc-gold);
+  color: var(--dc-teal-deep);
+  font-size: 2rem;
+}
+.dc-head h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+}
+.dc-head p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.88);
+}
+.dc-close {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.2s ease;
+}
+.dc-close:hover {
+  background: rgba(255, 255, 255, 0.32);
+  transform: rotate(90deg);
+}
+
+/* ---------- Details ---------- */
+.dc-body {
+  flex: 1;
+  padding: 1.4rem 1.4rem 0.6rem;
   overflow-y: auto;
 }
-
-/* OPEN STATE */
-.sidebar.open {
-  left: 0;
+.dc-list {
+  display: grid;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 }
-
-/* CLOSE BUTTON */
-.close-btn {
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  background: none;
-  border: none;
-  font-size: 22px;
-  cursor: pointer;
+.dc-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: var(--dc-mint-soft);
+  border: 1.5px solid var(--dc-mint);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
-
-/* TITLE */
-.sidebar h2 {
-  margin-top: 20px;
-  font-size: 22px;
-  color: #ff4d4d;
+.dc-list li:hover {
+  border-color: var(--dc-teal);
+  transform: translateX(3px);
 }
-
-/* CARD */
-.card {
-  background: linear-gradient(135deg, #ffe6e6, #fff5e6);
-  padding: 18px;
-  border-radius: 15px;
-  margin-top: 20px;
-  line-height: 1.6;
-  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
-}
-
-/* BUTTON */
-.book-btn {
-  margin-top: 25px;
-  width: 100%;
-  background: linear-gradient(45deg, #ff4d4d, #ff0000);
-  color: white;
-  border: none;
-  padding: 12px;
+.dc-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
   border-radius: 12px;
-  cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
+  background: var(--dc-mint);
+  color: var(--dc-teal);
+  font-size: 1.5rem;
+}
+.dc-list small {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--dc-muted);
+}
+.dc-list strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--dc-ink);
 }
 
-.book-btn:hover {
-  background: black;
-  transform: scale(1.03);
+/* ---------- Footer / buttons ---------- */
+.dc-foot {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.4rem 1.4rem;
+  border-top: 1.5px solid var(--dc-mint);
+  background: #fff;
 }
-
-
-
-
-
-
-
-
-
+.dc-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.dc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.8rem 0.8rem;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.dc-btn:hover {
+  transform: translateY(-2px);
+}
+.dc-btn svg {
+  font-size: 1.2rem;
+}
+.dc-btn-main {
+  background: var(--dc-teal);
+  color: #fff;
+}
+.dc-btn-main:hover {
+  background: var(--dc-teal-deep);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(11, 79, 74, 0.35);
+}
+.dc-btn-line {
+  border-color: var(--dc-teal);
+  color: var(--dc-teal);
+  background: #fff;
+}
+.dc-btn-line:hover {
+  background: var(--dc-teal);
+  color: #fff;
+}
+.dc-btn-wa {
+  background: #25d366;
+  color: #0b2e17;
+}
+.dc-btn-wa:hover {
+  background: #1fbd5a;
+  color: #0b2e17;
+}
+.dc-btn:focus-visible,
+.dc-close:focus-visible {
+  outline: 3px solid var(--dc-gold);
+  outline-offset: 2px;
+}
+.dc-btn-line:focus-visible {
+  outline-color: var(--dc-teal);
+}
 
 /* ================= MOBILE ================= */
 @media (max-width: 768px) {
-
-  .sidebar {
-    width: 85%;
-    left: -100%;
+  .dc-tab {
+    height: 44px;
+    padding: 0 9px 0 7px;
+    border-radius: 0 14px 14px 0;
+    font-size: 0.85rem;
+    opacity: 0.92;
   }
-
-  .sidebar.open {
-    left: 0;
+  .dc-tab svg {
+    font-size: 1.4rem;
   }
-
-  .toggle-btn {
-    top: 250px;
-    padding: 10px 14px;
-    font-size: 14px;
-    
+  /* Phone par label 2.5 sec baad hi chhup jata hai, sirf chhota icon bachta hai */
+  .dc-tab.is-expanded .dc-tab-label {
+    max-width: 100px;
   }
-
-  .sidebar h2 {
-    font-size: 18px;
+  .dc-drawer {
+    border-radius: 0 22px 22px 0;
   }
-
-  .card {
-    font-size: 14px;
+  .dc-head {
+    padding: 1.8rem 1.3rem 1.4rem;
   }
-  
-.toggle-btn {
-   /* ASIA NHI HO SKTA AUTOMATIC HIDE ANDS SEEK KRE */
-  top: 360px;
-  padding: 10px 14px;
-  font-size: 14px;
-  max-block-size: none;
-
-}
+  .dc-head h2 {
+    font-size: 1.35rem;
+  }
+  .dc-body {
+    padding: 1.1rem 1.1rem 0.4rem;
+  }
+  .dc-foot {
+    padding: 0.9rem 1.1rem 1.1rem;
+  }
 }
 
-/* mobile responsive mein daycae button bhut bada ho rha hai kaise kare chhota ya slide option touch krebe apr */
-
-
+@media (prefers-reduced-motion: reduce) {
+  .dc-tab,
+  .dc-tab-label,
+  .dc-overlay,
+  .dc-drawer,
+  .dc-list li,
+  .dc-btn,
+  .dc-close {
+    transition: none;
+  }
+}

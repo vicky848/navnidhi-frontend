@@ -1,32 +1,229 @@
-/* CARD BASE */
-.card {
-  transition: all 0.3s ease;
+
+.premium-services {
+  background: #faf9f6;
+  color: #182d43;
+  overflow: hidden;
+}
+
+.services-hero {
+  min-height: 490px;
+  display: flex;
+  align-items: center;
+  padding: 90px 0;
+  background:
+    radial-gradient(circle at 85% 20%, #dbe9e9 0, transparent 35%),
+    linear-gradient(120deg, #f3f4ee, #e8f0ed);
+}
+
+.hero-eyebrow,
+.section-label {
+  color: #bd8955;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.services-hero h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  font-weight: 800;
+  line-height: 1.13;
+  margin: 25px 0;
+  color: #18334b;
+  letter-spacing: -2px;
+}
+
+.services-hero h1 span,
+.services-intro h2 span {
+  color: #bc8750;
+}
+
+.services-hero p {
+  max-width: 590px;
+  color: #687784;
+  font-size: 17px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.premium-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 15px 25px;
+  background: #193b56;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.premium-btn:hover {
+  background: #bd8955;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.services-intro {
+  padding-top: 100px;
+  padding-bottom: 55px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+.services-intro h2 {
+  font-size: clamp(30px, 4vw, 45px);
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 18px;
+  color: #19364e;
+}
+
+.services-intro > p {
+  max-width: 400px;
+  color: #71808b;
+  line-height: 1.9;
+  margin-bottom: 5px;
+}
+
+.services-grid-section {
+  padding-bottom: 100px;
+}
+
+.premium-service-link {
+  text-decoration: none;
+  display: block;
+  height: 100%;
+}
+
+.premium-service-card {
+  height: 100%;
+  background: #fff;
   border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eceeea;
+  transition: 0.35s ease;
 }
 
-/* HOVER EFFECT */
-.card:hover {
-  transform: translateY(-8px);
-  background-color: #6e8a58;
+.premium-service-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 18px 40px rgba(24, 51, 75, 0.11);
 }
 
-/* TEXT FIX ON HOVER */
-.card:hover .card-title,
-.card:hover .card-text {
-  color: #fff;
+.service-image-wrapper {
+  height: 230px;
+  position: relative;
+  overflow: hidden;
+  background: #e9eeeb;
 }
 
-/* TITLE */
-.card-title {
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: 0.75rem;
-  transition: color 0.3s;
+.service-image-wrapper img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-/* TEXT */
-.card-text {
-  font-size: 1rem;
-  color: #6c757d;
-  transition: color 0.3s;
+.premium-service-card:hover img {
+  transform: scale(1.07);
+}
+
+.service-number {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: #fff;
+  color: #193b56;
+  padding: 9px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.service-card-content {
+  padding: 27px;
+}
+
+.service-card-content h3 {
+  font-size: 21px;
+  color: #19364e;
+  font-weight: 750;
+  margin-bottom: 13px;
+}
+
+.service-card-content p {
+  font-size: 14px;
+  color: #77828b;
+  line-height: 1.8;
+  min-height: 75px;
+}
+
+.service-card-footer {
+  border-top: 1px solid #edf0ed;
+  padding-top: 17px;
+  display: flex;
+  justify-content: space-between;
+  color: #bc8750;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.service-arrow {
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.premium-service-card:hover .service-arrow {
+  transform: translate(4px, -4px);
+}
+
+.services-bottom {
+  background: #19364e;
+  padding: 90px 0;
+  color: white;
+}
+
+.services-bottom h2 {
+  font-size: clamp(34px, 5vw, 50px);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.services-bottom p {
+  color: #d0dbe1;
+  max-width: 550px;
+  margin: 0 auto 28px;
+  line-height: 1.8;
+}
+
+.services-bottom .premium-btn {
+  background: #bd8955;
+}
+
+@media (max-width: 767px) {
+  .services-hero {
+    min-height: auto;
+    padding: 75px 0;
+  }
+
+  .services-intro {
+    padding-top: 65px;
+    display: block;
+  }
+
+  .services-intro > p {
+    margin-top: 20px;
+  }
+
+  .service-image-wrapper {
+    height: 220px;
+  }
+
+  .services-grid-section {
+    padding-bottom: 65px;
+  }
 }
